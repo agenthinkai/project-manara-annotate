@@ -1,0 +1,48 @@
+[
+  {
+    "name": "ArSarcasm-v1",
+    "hf_id": "iabufarha/ar_sarcasm",
+    "task": "Sarcasm Detection / Sentiment",
+    "language": "Arabic (MSA + Dialectal)",
+    "train_size": 8437,
+    "test_size": 2110,
+    "columns": [
+      "dialect",
+      "sarcasm",
+      "sentiment",
+      "original_sentiment",
+      "tweet",
+      "source"
+    ],
+    "local_path": "/home/ubuntu/manara-annotate/data/raw/arsarcasm_train.jsonl",
+    "relevance": "Primary seed for sarcasm + sentiment labeling tasks"
+  },
+  {
+    "name": "QADI (arbml)",
+    "hf_id": "arbml/qadi",
+    "task": "Dialect Identification",
+    "language": "Arabic Dialectal",
+    "train_size": 540590,
+    "test_size": 0,
+    "columns": [
+      "tweet_id",
+      "label"
+    ],
+    "local_path": "/home/ubuntu/manara-annotate/data/raw/qadi_train.jsonl",
+    "relevance": "Dialect detection seed data"
+  },
+  {
+    "name": "ASTD (Arabic Sentiment Tweets Dataset)",
+    "hf_id": "arbml/ASTD",
+    "task": "Sentiment Analysis",
+    "language": "Arabic (MSA + Egyptian/Gulf)",
+    "train_size": 9694,
+    "test_size": 0,
+    "columns": [
+      "tweet",
+      "label"
+    ],
+    "local_path": "/home/ubuntu/manara-annotate/data/raw/astd_sentiment.jsonl",
+    "relevance": "Sentiment nuance labeling; Khaleeji sarcasm baseline"
+  }
+]

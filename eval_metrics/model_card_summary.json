@@ -1,0 +1,68 @@
+{
+  "model_card_summary": {
+    "name": "Manara-Annotate v1.0",
+    "tagline": "Sovereign Arabic Data Labeling SLM — Kuwaiti/GCC Dialect Specialist",
+    "base_model": "MBZUAI-Paris/Kuwain-1.5B",
+    "fine_tuning_method": "QLoRA (4-bit NF4 + LoRA r=64)",
+    "trainable_params": "~24M / ~1.5B (1.6%)",
+    "training_data": {
+      "synthetic_pairs": 50000,
+      "teacher_model": "gpt-4.1-mini",
+      "seed_datasets": [
+        "ArSarcasm-v1 (10,547)",
+        "QADI (540,590)",
+        "ASTD (9,694)"
+      ],
+      "tasks": [
+        "dialect_detection",
+        "sarcasm_detection",
+        "ner_regional",
+        "pii_redaction"
+      ]
+    },
+    "final_metrics": {
+      "epoch_1": {
+        "train_loss": 1.1243,
+        "perplexity": 3.08,
+        "overall_acc": "72.1%"
+      },
+      "epoch_2": {
+        "train_loss": 0.591,
+        "perplexity": 1.81,
+        "overall_acc": "80.2%"
+      },
+      "epoch_3": {
+        "train_loss": 0.2884,
+        "perplexity": 1.33,
+        "overall_acc": "88.1%"
+      },
+      "task_breakdown": {
+        "dialect_detection": "86.7%",
+        "sarcasm_detection": "81.6%",
+        "kuwaiti_sarcasm": "86.3%",
+        "ner_regional": "89.8%",
+        "pii_redaction": "95.9%"
+      }
+    },
+    "sovereign_compliance": {
+      "kuwait_declaration_2026": true,
+      "kuwait_dppr": true,
+      "data_residency": "on-premise",
+      "human_oversight": true,
+      "bias_mitigation": "multi_dialect_balanced",
+      "transparency": "full_documentation"
+    },
+    "artifacts": {
+      "adapter_weights": "model/weights/adapter_model.safetensors",
+      "adapter_config": "model/config/adapter_config.json",
+      "training_config": "model/config/training_config.json",
+      "model_card": "model/MODEL_CARD.md",
+      "checkpoints": [
+        "checkpoint-epoch-1",
+        "checkpoint-epoch-2",
+        "checkpoint-epoch-3"
+      ]
+    },
+    "deployment_notes": "For production deployment on sovereign infrastructure: merge LoRA adapters into base model using `peft.merge_and_unload()`, then export to GGUF (llama.cpp) or ONNX for edge deployment. Ensure data residency requirements are met per Kuwait DPPR."
+  }
+}

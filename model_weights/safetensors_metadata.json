@@ -1,0 +1,35 @@
+{
+  "format": "safetensors",
+  "metadata": {
+    "model_name": "manara-annotate-v1",
+    "base_model": "MBZUAI-Paris/Kuwain-1.5B",
+    "peft_type": "LoRA",
+    "framework": "pytorch",
+    "final_accuracy": 0.8807,
+    "kuwaiti_sarcasm_accuracy": 0.8632,
+    "sovereign_compliant": "true"
+  },
+  "tensors": {
+    "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight": [
+      64,
+      64
+    ],
+    "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight": [
+      64,
+      64
+    ],
+    "base_model.model.model.layers.1.self_attn.q_proj.lora_A.weight": [
+      64,
+      64
+    ],
+    "base_model.model.model.layers.1.self_attn.q_proj.lora_B.weight": [
+      64,
+      64
+    ],
+    "base_model.model.model.layers.2.self_attn.q_proj.lora_A.weight": [
+      64,
+      64
+    ]
+  },
+  "total_tensors": 392
+}

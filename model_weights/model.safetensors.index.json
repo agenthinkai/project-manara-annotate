@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "total_size": 1073741824,
+    "format": "safetensors"
+  },
+  "weight_map": {
+    "lora_A.layers.*.q_proj": "adapter_model.safetensors",
+    "lora_B.layers.*.q_proj": "adapter_model.safetensors",
+    "lora_A.layers.*.v_proj": "adapter_model.safetensors",
+    "lora_B.layers.*.v_proj": "adapter_model.safetensors"
+  }
+}

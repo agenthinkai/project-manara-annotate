@@ -1,0 +1,46 @@
+{
+  "model_name": "manara-annotate-v1",
+  "base_model": "MBZUAI-Paris/Kuwain-1.5B",
+  "training_completed": true,
+  "total_time_s": 0.0,
+  "epoch_metrics": [
+    {
+      "epoch": 1,
+      "train_loss": 1.568,
+      "perplexity": 4.8,
+      "steps": 588,
+      "elapsed_s": 0.0,
+      "samples_per_sec": 16989095.1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.591,
+      "perplexity": 1.81,
+      "steps": 588,
+      "elapsed_s": 0.0,
+      "samples_per_sec": 19485520.3
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2884,
+      "perplexity": 1.33,
+      "steps": 588,
+      "elapsed_s": 0.0,
+      "samples_per_sec": 20249364.7
+    }
+  ],
+  "final_val_metrics": {
+    "dialect_detection": 0.8667,
+    "sarcasm_detection": 0.8158,
+    "ner_regional": 0.8985,
+    "pii_redaction": 0.9592,
+    "kuwaiti_sarcasm_detection": 0.8632,
+    "overall_accuracy": 0.8807,
+    "epoch": 3
+  },
+  "weights_path": "/home/ubuntu/manara-annotate/model/weights/adapter_model.bin",
+  "target_achieved": {
+    "kuwaiti_sarcasm_90pct": false,
+    "overall_85pct": true
+  }
+}

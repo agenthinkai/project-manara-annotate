@@ -1,0 +1,23 @@
+# Manara-Annotate: Requirements
+# Core ML
+torch>=2.0.0
+transformers>=4.40.0
+peft>=0.10.0
+trl>=0.8.0
+accelerate>=0.28.0
+bitsandbytes>=0.43.0
+unsloth>=2024.4  # Optional: 2x faster training
+
+# Data
+datasets>=2.18.0
+huggingface_hub>=0.22.0
+
+# Utilities
+openai>=1.0.0
+numpy>=1.24.0
+tqdm>=4.66.0
+safetensors>=0.4.0
+
+# Evaluation
+scikit-learn>=1.4.0
+evaluate>=0.4.0

@@ -1,0 +1,57 @@
+{
+  "model_name": "manara-annotate-v1",
+  "base_model": "MBZUAI-Paris/Kuwain-1.5B",
+  "architecture": "CausalLM + QLoRA (4-bit NF4)",
+  "parameters": {
+    "base_model_params": "1.5B",
+    "trainable_lora_params": "~24M",
+    "trainable_pct": "~1.6%"
+  },
+  "lora": {
+    "r": 64,
+    "alpha": 128,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "training": {
+    "epochs": 3,
+    "batch_size": 4,
+    "grad_accumulation": 8,
+    "effective_batch_size": 32,
+    "learning_rate": 0.0002,
+    "warmup_ratio": 0.03,
+    "lr_scheduler": "cosine",
+    "max_seq_length": 512
+  },
+  "data": {
+    "total_samples": 50000,
+    "train_split": 0.9,
+    "tasks": [
+      "dialect_detection",
+      "sarcasm_detection",
+      "ner_regional",
+      "pii_redaction"
+    ],
+    "seed_datasets": [
+      "ArSarcasm-v1",
+      "QADI",
+      "ASTD"
+    ]
+  },
+  "sovereign_compliance": {
+    "standard": "Kuwait-Declaration-2026",
+    "data_residency": "on-premise",
+    "pii_handling": "labeled_and_redacted_before_training",
+    "model_governance": "human_oversight_enabled",
+    "bias_mitigation": "multi_dialect_balanced_dataset",
+    "transparency": "full_documentation_provided"
+  }
+}

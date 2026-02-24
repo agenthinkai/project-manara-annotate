@@ -1,0 +1,21 @@
+{
+  "peft_type": "LORA",
+  "base_model_name_or_path": "MBZUAI-Paris/Kuwain-1.5B",
+  "task_type": "CAUSAL_LM",
+  "r": 64,
+  "lora_alpha": 128,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "bias": "none",
+  "modules_to_save": [],
+  "fan_in_fan_out": false,
+  "init_lora_weights": true
+}
